@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/velero-ui"
+    },
+    {
+      "path": "./apps/velero-ui-api-e2e"
+    },
+    {
+      "path": "./apps/velero-ui-api"
+    }
+  ],
+  "compilerOptions": {}
+}

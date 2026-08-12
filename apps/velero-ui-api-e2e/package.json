@@ -1,0 +1,27 @@
+{
+  "name": "@org/velero-ui-api-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "velero-ui-api-e2e",
+    "implicitDependencies": [
+      "velero-ui-api"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "dependsOn": [
+          "velero-ui-api:build",
+          "velero-ui-api:serve"
+        ],
+        "options": {
+          "jestConfig": "apps/velero-ui-api-e2e/jest.config.cts",
+          "passWithNoTests": true
+        }
+      }
+    }
+  }
+}

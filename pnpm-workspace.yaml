@@ -1,0 +1,11 @@
+packages:
+  - 'packages/*'
+  - 'apps/velero-ui'
+  - 'apps/*'
+allowBuilds:
+  unrs-resolver: false
+  esbuild: false
+  '@swc/core': false
+  '@nestjs/core': false
+  '@parcel/watcher': true
+  less: true
