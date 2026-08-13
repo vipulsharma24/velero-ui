@@ -1,0 +1,13 @@
+node_modules
+.nx
+.git
+.github
+.vscode
+coverage
+test-output
+
+*.log
+.DS_Store
+
+.env
+.env.*

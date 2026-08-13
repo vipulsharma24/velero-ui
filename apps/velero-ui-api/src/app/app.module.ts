@@ -1,21 +1,10 @@
 import { Module } from '@nestjs/common';
-import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'node:path';
-
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-
-const frontendPath =
-  process.env.VELERO_UI_STATIC_DIR ??
-  join(process.cwd(), '../velero-ui/dist');
+import { VeleroModule } from '../velero/velero.module';
 
 @Module({
-  imports: [
-    ServeStaticModule.forRoot({
-      rootPath: frontendPath,
-      exclude: ['/api/{*path}'],
-    }),
-  ],
+  imports: [VeleroModule],
   controllers: [AppController],
   providers: [AppService],
 })

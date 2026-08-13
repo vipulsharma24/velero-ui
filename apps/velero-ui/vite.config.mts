@@ -1,23 +1,28 @@
-/// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/apps/velero-ui',
+
   server: {
     port: 4200,
     host: 'localhost',
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+    },
   },
+
   preview: {
     port: 4300,
     host: 'localhost',
   },
+
   plugins: [vue()],
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [],
-  // },
+
   build: {
     outDir: './dist',
     emptyOutDir: true,
@@ -26,6 +31,7 @@ export default defineConfig(() => ({
       transformMixedEsModules: true,
     },
   },
+
   test: {
     name: '@org/velero-ui',
     watch: false,

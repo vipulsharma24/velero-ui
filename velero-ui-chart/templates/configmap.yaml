@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "phoenix-guard.fullname" . }}-config
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "phoenix-guard.labels" . | nindent 4 }}
+data:
+  app.config.json: |
+    {
+      "appName": "{{ .Values.config.appName }}",
+      "debug": {{ .Values.config.debug }},
+      "logLevel": "{{ .Values.config.logLevel }}",
+      "sessionTimeout": {{ .Values.config.sessionTimeout }},
+      "defaultRetentionDays": {{ .Values.config.defaultRetentionDays }},
+      "darkModeDefault": {{ .Values.config.darkMode }},
+      "velero": {
+        "namespace": "{{ .Values.velero.namespace }}",
+        "apiEndpoint": "{{ .Values.velero.apiEndpoint }}",
+        "tls": {
+          "enabled": {{ .Values.velero.tls.enabled }},
+          "verify": {{ .Values.velero.tls.verify }}
+        }
+      }
+    }

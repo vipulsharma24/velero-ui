@@ -1,0 +1,19 @@
+apiVersion: v2
+name: velero-ui
+description: Velero-UI - Modern web interface for Velero backup and disaster recovery
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - velero
+  - backup
+  - disaster-recovery
+  - kubernetes
+  - resilience
+home: https://github.com/yourusername/phoenix-guard
+sources:
+  - https://github.com/yourusername/phoenix-guard
+maintainers:
+  - name: Your Name
+    email: your.email@example.com
+icon: https://raw.githubusercontent.com/yourusername/phoenix-guard/main/logo.png

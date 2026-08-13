@@ -1,0 +1,148 @@
+# Production configuration for Velero-UI
+# This file shows recommended settings for production deployments
+
+global:
+  namespace: velero
+
+replicaCount: 3
+
+image:
+  repository: velero-ui
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: "velero-ui"
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "3000"
+  prometheus.io/path: "/metrics"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: false
+
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+  hosts:
+    - host: "backups.example.com"
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: phoenix-guard-tls
+      hosts:
+        - backups.example.com
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+nodeSelector:
+  workload: backend
+
+tolerations:
+  - key: workload
+    operator: Equal
+    value: backend
+    effect: NoSchedule
+
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app
+              operator: In
+              values:
+                - phoenix-guard
+        topologyKey: kubernetes.io/hostname
+
+velero:
+  namespace: velero
+  apiEndpoint: "https://velero-api.velero.svc.cluster.local:8443"
+  tls:
+    enabled: true
+    verify: true
+
+config:
+  appName: "Velero-UI"
+  debug: false
+  logLevel: "warn"
+  sessionTimeout: 30
+  defaultRetentionDays: 30
+  darkMode: false
+
+env:
+  NODE_ENV: "production"
+  PORT: "3000"
+  LOG_LEVEL: "warn"
+  CACHE_TTL: "3600"
+
+persistence:
+  enabled: true
+  storageClass: "fast-ssd"
+  accessMode: ReadWriteOnce
+  size: 50Gi
+  mountPath: /app/logs
+
+networkPolicy:
+  enabled: true
+  policyTypes:
+    - Ingress
+    - Egress
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+monitoring:
+  enabled: true
+  prometheus:
+    scrapeInterval: 30s
+    retentionTime: 15d
+
+healthCheck:
+  liveness:
+    enabled: true
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

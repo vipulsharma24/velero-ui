@@ -9,3 +9,4 @@ allowBuilds:
   '@nestjs/core': false
   '@parcel/watcher': true
   less: true
+  nx: false
